@@ -10,9 +10,7 @@ struct QAMessage: Identifiable {
     var originChatName: String?
 }
 
-/// Chat-style Q&A over locally cached WeChat data (cleaned messages, summaries, inspiration
-/// cards) via DeepSeek. `scope` narrows retrieval to one chat ("问本群") or searches everything
-/// that has ever been cached. Nothing here touches WeChat's live container directly.
+/// Clean WeChat-inspired Q&A panel over locally cached messages, summaries & inspirations.
 struct QAPanelView: View {
     let scope: QAScope
     let onSaveInspiration: (InspirationCard) -> Void
@@ -36,16 +34,21 @@ struct QAPanelView: View {
                         if asking {
                             HStack(spacing: 8) {
                                 ProgressView()
-                                Text("正在检索本地缓存并请求 \(LLMConfigStore.activeProfile.name)…").font(.caption).foregroundStyle(.secondary)
+                                Text("正在检索本地缓存并请求 \(LLMConfigStore.activeProfile.name)…")
+                                    .font(.caption)
+                                    .foregroundStyle(WQTheme.textSecondary)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .rexCard(padding: 11)
+                            .rexCard(padding: 12, cornerRadius: 14)
                         }
                         if let errorText {
-                            Text(errorText).font(.caption).foregroundStyle(WQTheme.coral).rexCard(padding: 11)
+                            Text(errorText)
+                                .font(.caption)
+                                .foregroundStyle(WQTheme.coral)
+                                .rexCard(padding: 12, cornerRadius: 14)
                         }
                     }
-                    .padding(.vertical, 4)
+                    .padding(.vertical, 6)
                 }
                 .onChange(of: messages.count) { _, _ in
                     if let last = messages.last {
@@ -59,20 +62,21 @@ struct QAPanelView: View {
     }
 
     private var emptyHint: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 6) {
-                Image(systemName: "sparkles").foregroundStyle(WQTheme.violet)
-                Text(hintTitle).font(.subheadline.weight(.bold))
-            }
-            Text(hintBody).font(.caption).foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 6) {
+            Text(hintTitle)
+                .font(.subheadline.weight(.semibold))
+            Text(hintBody)
+                .font(.caption)
+                .foregroundStyle(WQTheme.textSecondary)
+                .lineSpacing(3)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .rexCard()
+        .rexCard(padding: 16, cornerRadius: 16)
     }
 
     private var hintTitle: String {
         switch scope {
-        case .global: return "问全部会话"
+        case .global: return "问全部已缓存会话"
         case .chat(let c): return "问「\(c.name)」"
         }
     }
@@ -80,16 +84,16 @@ struct QAPanelView: View {
     private var hintBody: String {
         switch scope {
         case .global:
-            return "基于本地已缓存的聊天记录、历史总结和灵感卡片回答，例如「上周谁提到了可转债？」「最近群里推荐过哪些 AI 工具？」。只检索缓存过的内容，没缓存到的消息问不到。"
+            return "基于本地已缓存的聊天记录、历史日报和灵感笔记回答，例如「上周谁提到了可转债？」「群里推荐过哪些 AI 工具？」。"
         case .chat:
-            return "只在这个会话自己的聊天记录和历史总结里查找，不会混入其它群的信息。"
+            return "仅在该会话已缓存的记录和历史日报内检索回答。"
         }
     }
 
     private var placeholder: String {
         switch scope {
-        case .global: return "问点什么…（基于本地缓存）"
-        case .chat: return "追问这个群…"
+        case .global: return "基于本地缓存提问…"
+        case .chat: return "追问本群内容…"
         }
     }
 
@@ -98,70 +102,75 @@ struct QAPanelView: View {
         switch msg.role {
         case .user:
             HStack {
-                Spacer(minLength: 40)
+                Spacer(minLength: 44)
                 Text(msg.text)
                     .font(.subheadline)
-                    .padding(.horizontal, 13)
-                    .padding(.vertical, 9)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
                     .background(WQTheme.accent)
                     .foregroundStyle(WQTheme.onAccent)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
         case .assistant:
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 10) {
                 Text(msg.text)
                     .font(.subheadline)
                     .foregroundStyle(.primary)
+                    .lineSpacing(4)
                     .textSelection(.enabled)
 
                 if !msg.citations.isEmpty {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) {
-                            ForEach(msg.citations) { c in
-                                RexBadge(text: "\(c.chatName) · \(c.sender)", icon: "quote.bubble", color: .secondary)
-                            }
-                        }
-                    }
+                    let citeLine = msg.citations.prefix(4).map { "\($0.chatName)·\($0.sender)" }.joined(separator: "  ")
+                    Text("引用：\(citeLine)")
+                        .font(.caption2)
+                        .foregroundStyle(WQTheme.textSecondary)
+                        .lineLimit(2)
                 }
 
                 if let title = msg.suggestedTitle, !title.isEmpty {
                     let saved = savedCardIDs.contains(msg.id)
+                    HairlineDivider()
                     Button {
                         saveAsInspiration(msg, title: title)
                     } label: {
-                        Label(saved ? "已存为灵感卡片" : "存为灵感卡片",
-                              systemImage: saved ? "checkmark.circle.fill" : "ticket.fill")
-                            .font(.caption.weight(.bold))
+                        Label(saved ? "已存为灵感笔记" : "存为灵感笔记",
+                              systemImage: saved ? "checkmark.circle.fill" : "plus.circle")
+                            .font(.caption.weight(.medium))
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(saved ? WQTheme.emerald : WQTheme.violet)
+                    .foregroundStyle(saved ? WQTheme.textSecondary : WQTheme.accent)
                     .disabled(saved)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .rexCard(padding: 13)
+            .rexCard(padding: 14, cornerRadius: 14)
         }
     }
 
     private var inputBar: some View {
         HStack(spacing: 10) {
             TextField(placeholder, text: $input, axis: .vertical)
+                .font(.subheadline)
                 .lineLimit(1...3)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 9)
-                .background(Color.primary.opacity(0.06))
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(WQTheme.cardBackground)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(WQTheme.hairline, lineWidth: 0.6))
 
             Button {
                 Task { await ask() }
             } label: {
-                Image(systemName: "arrow.up.circle.fill")
-                    .font(.system(size: 30))
-                    .foregroundStyle(canAsk ? WQTheme.accentBlue : Color.secondary.opacity(0.35))
+                Image(systemName: "arrow.up")
+                    .font(.subheadline.weight(.bold))
+                    .frame(width: 34, height: 34)
+                    .background(canAsk ? WQTheme.accent : WQTheme.surfaceMuted)
+                    .foregroundStyle(canAsk ? WQTheme.onAccent : WQTheme.textSecondary)
+                    .clipShape(Circle())
             }
             .disabled(!canAsk)
         }
-        .padding(.top, 8)
+        .padding(.vertical, 8)
     }
 
     private var canAsk: Bool {

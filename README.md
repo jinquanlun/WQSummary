@@ -1,6 +1,10 @@
-# WQSummary — 微信聊天 AI 日报 · 待办 · 灵感 · 问答 · 账单助手 (iOS)
+<p align="center">
+  <img src="assets/cover.jpg" alt="WQSummary Cover" width="100%" />
+</p>
 
-> 直接在 iPhone 本地读取微信聊天数据库，结合任意 **OpenAI 兼容大模型**（DeepSeek / OpenAI / Gemini / OpenRouter / 硅基流动 / 火山方舟 / 通义千问 / 本地 Ollama 等），一键生成**群聊日报、待办提醒、灵感票根、本地缓存 AI 问答与转账红包账单**。
+# WQSummary — 微信聊天 AI 日报 · 待办 · 灵感 · 问答助手 (iOS)
+
+> 直接在 iPhone 本地读取微信聊天数据库，结合任意 **OpenAI 兼容大模型**（DeepSeek / OpenAI / Gemini / OpenRouter / 硅基流动 / 火山方舟 / 通义千问 / 本地 Ollama 等），一键生成**群聊日报、待办提醒、灵感笔记与本地缓存 AI 问答**。
 
 ---
 
@@ -18,9 +22,7 @@
   - 全局配置：默认进入视图、排序方式（最近活跃 / 消息最多 / 名称）、显示选项、自定义会话分组（如「投研」「AI学习」「核心项目」）、默认分析偏好
   - 单会话配置：自定义显示名称、归入自定义分组、专属日报模式、专属 AI 模型覆写、专属分析提示词（内置投研 / AI工具 / 工作项目 / 吃瓜金句快捷模板）
 - **通用自定义 AI 模型配置**：支持保存多个 OpenAI `/v1` 兼容配置，一键切换服务商、支持 `/models` 自动拉取模型列表、自定义 Temperature / Max Tokens / `response_format` 开关 / 自定义 HTTP 请求头，API Key 安全存储在 iOS 钥匙串（Keychain）。
-- **扩展能力**：
-  - **AI 提问（全局 / 问本群）**：基于本地缓存聊天记录、历史总结与灵感卡片检索回答，并可一键存为灵感卡片
-  - **转账与红包账单**：从聊天记录自动扫描核对转账、红包与微信支付记录
+- **本地缓存 AI 问答**：支持全局提问或进入单会话「问本群」，基于本地缓存聊天记录、历史日报与灵感笔记检索回答，并可一键存为灵感笔记。
 
 ---
 
@@ -69,9 +71,8 @@ WQSummary/
     ├── Snapshot.swift           # 临时快照与手动导入管理
     ├── Pipelines.swift          # 群聊日报提示词、本地精确统计与联合提取流水线
     ├── QAEngine.swift           # 本地缓存检索与 AI 问答引擎
-    ├── Billing.swift            # 转账 / 红包 / 微信支付记录扫描引擎
     ├── ImageOCR.swift           # Apple Vision 本地离线图片文字识别
-    ├── Views/                   # SwiftUI 界面（Theme / Chats / Todos / Inspirations / Summaries / QA / Billing / Settings）
+    ├── Views/                   # SwiftUI 界面（Theme / Chats / Todos / Inspirations / Summaries / QA / Settings）
     └── Vendor/
         ├── WCLab/               # 上游 WCLab 沙盒容器访问代码 (GPL-3.0-only)
         └── zstd/                # 单文件 Zstandard 解压库 (BSD/GPLv2)

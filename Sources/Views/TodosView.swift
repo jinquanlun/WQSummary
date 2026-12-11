@@ -43,24 +43,36 @@ struct TodosView: View {
                 RexBackdrop()
 
                 ScrollView {
-                    LazyVStack(spacing: 13) {
-                        statsRow
+                    LazyVStack(spacing: 14) {
+                        summaryStrip
                         filterBar
 
                         if filteredTodos.isEmpty {
                             emptyView
                         } else {
-                            ForEach(filteredTodos) { todo in
-                                RexTodoCard(
-                                    todo: todo,
-                                    onToggle: { model.toggleTodo(todo) },
-                                    onOpen: { editingTodo = todo },
-                                    onDelete: { model.deleteTodo(todo) }
-                                )
+                            // Clean Things 3 × WeChat grouped checklist surface
+                            LazyVStack(spacing: 0) {
+                                ForEach(Array(filteredTodos.enumerated()), id: \.element.id) { idx, todo in
+                                    MinimalTodoRow(
+                                        todo: todo,
+                                        onToggle: { model.toggleTodo(todo) },
+                                        onOpen: { editingTodo = todo },
+                                        onDelete: { model.deleteTodo(todo) }
+                                    )
+                                    if idx < filteredTodos.count - 1 {
+                                        HairlineDivider(leadingInset: 48)
+                                    }
+                                }
                             }
+                            .background(WQTheme.cardBackground)
+                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                    .strokeBorder(WQTheme.hairline, lineWidth: 0.6)
+                            )
                         }
                     }
-                    .padding(.horizontal, 15)
+                    .padding(.horizontal, 16)
                     .padding(.top, 8)
                     .padding(.bottom, 30)
                 }
@@ -92,54 +104,71 @@ struct TodosView: View {
         .onAppear { model.reloadDerivedData() }
     }
 
-    private var statsRow: some View {
-        HStack(spacing: 10) {
-            StatPillCard(title: "待处理", value: "\(model.openTodoCount)", icon: "tray.full.fill", color: WQTheme.accent)
-            StatPillCard(title: "高优紧急", value: "\(highPriorityOpenCount)", icon: "flame.fill", color: WQTheme.coral)
-            StatPillCard(title: "通知提醒", value: "\(scheduledCount)", icon: "bell.badge.fill", color: WQTheme.amber)
+    private var summaryStrip: some View {
+        HStack(spacing: 0) {
+            statCell(value: "\(model.openTodoCount)", label: "待处理", color: WQTheme.accent)
+            Rectangle().fill(WQTheme.hairline).frame(width: 0.5, height: 26)
+            statCell(value: "\(highPriorityOpenCount)", label: "高优紧急", color: highPriorityOpenCount > 0 ? WQTheme.coral : .primary)
+            Rectangle().fill(WQTheme.hairline).frame(width: 0.5, height: 26)
+            statCell(value: "\(scheduledCount)", label: "已设提醒", color: .primary)
         }
+        .rexCard(padding: 14, cornerRadius: 16)
+    }
+
+    private func statCell(value: String, label: String, color: Color) -> some View {
+        VStack(spacing: 3) {
+            Text(value)
+                .font(.system(size: 20, weight: .semibold, design: .rounded).monospacedDigit())
+                .foregroundStyle(color)
+            Text(label)
+                .font(.caption2)
+                .foregroundStyle(WQTheme.textSecondary)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     private var filterBar: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 4) {
             ForEach(FilterStatus.allCases) { f in
                 let active = (statusFilter == f)
                 Button {
                     withAnimation(.snappy(duration: 0.18)) { statusFilter = f }
                 } label: {
                     Text(f.rawValue)
-                        .font(.caption.weight(.bold))
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 7.5)
-                        .background(active ? WQTheme.accent : WQTheme.surfaceMuted)
-                        .foregroundStyle(active ? WQTheme.onAccent : .primary)
-                        .clipShape(Capsule())
+                        .font(.subheadline.weight(active ? .semibold : .regular))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 7)
+                        .background(active ? WQTheme.cardBackground : .clear)
+                        .foregroundStyle(active ? .primary : WQTheme.textSecondary)
+                        .clipShape(RoundedRectangle(cornerRadius: 8.5, style: .continuous))
                 }
                 .buttonStyle(.plain)
             }
-            Spacer()
         }
+        .padding(3)
+        .background(WQTheme.surfaceMuted)
+        .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
     }
 
     private var emptyView: some View {
         VStack(spacing: 10) {
-            Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 36))
-                .foregroundStyle(WQTheme.emerald)
+            Image(systemName: "checkmark.circle")
+                .font(.system(size: 30, weight: .light))
+                .foregroundStyle(WQTheme.accent)
             Text(statusFilter == .open ? "待办已全部清空" : "暂无记录")
-                .font(.headline)
-            Text("在「会话」页点一键分析，AI 会自动提取需要你跟进的事项。")
+                .font(.subheadline.weight(.semibold))
+            Text("在「会话」页一键分析，AI 会自动提取需要跟进的事项。")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(WQTheme.textSecondary)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 32)
-        .rexCard()
+        .padding(.vertical, 36)
+        .rexCard(padding: 18, cornerRadius: 16)
     }
 }
 
-private struct RexTodoCard: View {
+private struct MinimalTodoRow: View {
     let todo: TodoItem
     let onToggle: () -> Void
     let onOpen: () -> Void
@@ -147,67 +176,66 @@ private struct RexTodoCard: View {
 
     private static let dueFmt: DateFormatter = {
         let f = DateFormatter()
-        f.dateFormat = "MM-dd HH:mm"
+        f.dateFormat = "MM/dd HH:mm"
         return f
     }()
 
-    private var prioColor: Color {
-        switch todo.priority {
-        case .high: return WQTheme.coral
-        case .medium: return WQTheme.amber
-        case .low: return .secondary
-        }
+    private var metaLine: String {
+        var parts = [todo.chatName]
+        if !todo.owner.isEmpty && todo.owner != "我" { parts.append(todo.owner) }
+        if let due = todo.dueAt { parts.append("截止 \(Self.dueFmt.string(from: due))") }
+        if let rem = todo.remindAt { parts.append("提醒 \(Self.dueFmt.string(from: rem))") }
+        return parts.joined(separator: " · ")
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 11) {
+        HStack(alignment: .top, spacing: 12) {
             Button(action: onToggle) {
                 Image(systemName: todo.status == .done ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 22))
-                    .foregroundStyle(todo.status == .done ? WQTheme.emerald : prioColor.opacity(0.88))
+                    .font(.system(size: 21, weight: .regular))
+                    .foregroundStyle(
+                        todo.status == .done
+                            ? WQTheme.accent
+                            : (todo.priority == .high ? WQTheme.coral : WQTheme.textSecondary.opacity(0.5))
+                    )
             }
             .buttonStyle(.plain)
             .padding(.top, 1)
 
-            VStack(alignment: .leading, spacing: 7) {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .center, spacing: 6) {
+                    if todo.priority == .high && todo.status == .open {
+                        Circle()
+                            .fill(WQTheme.coral)
+                            .frame(width: 6, height: 6)
+                    }
                     Text(todo.title)
-                        .font(.system(.subheadline, design: .rounded).weight(.bold))
+                        .font(.system(size: 15.5, weight: .medium))
                         .strikethrough(todo.status == .done)
-                        .foregroundStyle(todo.status == .done ? .secondary : .primary)
-                    Spacer()
-                    RexBadge(text: todo.priority.label, color: prioColor)
+                        .foregroundStyle(todo.status == .done ? WQTheme.textSecondary : .primary)
                 }
 
                 if !todo.detail.isEmpty {
                     Text(todo.detail)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(WQTheme.textSecondary)
                         .lineLimit(2)
                 }
 
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) {
-                        RexBadge(text: todo.chatName, icon: "bubble.left.fill", color: WQTheme.accent)
-                        if todo.owner != "我" && !todo.owner.isEmpty {
-                            RexBadge(text: todo.owner, icon: "person.fill", color: .secondary)
-                        }
-                        if let due = todo.dueAt {
-                            RexBadge(text: Self.dueFmt.string(from: due), icon: "calendar", color: WQTheme.coral)
-                        }
-                        if let rem = todo.remindAt {
-                            RexBadge(text: Self.dueFmt.string(from: rem), icon: "bell.fill", color: WQTheme.amber)
-                        }
-                    }
-                }
+                Text(metaLine)
+                    .font(.caption2)
+                    .foregroundStyle(WQTheme.textSecondary.opacity(0.85))
+                    .lineLimit(1)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
             .onTapGesture(perform: onOpen)
         }
-        .rexCard(padding: 14, cornerRadius: 20)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 13)
         .contextMenu {
             Button(todo.status == .open ? "标记已完成" : "重新打开", systemImage: "checkmark.circle", action: onToggle)
-            Button("编辑标题 / 查看上下文 / 设提醒", systemImage: "pencil", action: onOpen)
+            Button("编辑 / 查看上下文 / 设提醒", systemImage: "pencil", action: onOpen)
             Button("删除", systemImage: "trash", role: .destructive, action: onDelete)
         }
     }
@@ -240,7 +268,7 @@ private struct TodoDetailSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("自定义标题与详情") {
+                Section("标题与详情") {
                     TextField("待办标题", text: $todo.title)
                     TextField("补充说明", text: $todo.detail, axis: .vertical)
                         .lineLimit(2...5)
@@ -254,6 +282,7 @@ private struct TodoDetailSheet: View {
 
                 Section("本地通知提醒") {
                     Toggle("到期推送通知", isOn: $enableReminder)
+                        .tint(WQTheme.accent)
                     if enableReminder {
                         DatePicker("提醒时间", selection: $remindDate, in: Date()...)
                     }
@@ -288,7 +317,7 @@ private struct TodoDetailSheet: View {
                     }
                 }
             }
-            .navigationTitle("待办设置")
+            .navigationTitle("待办详情")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }

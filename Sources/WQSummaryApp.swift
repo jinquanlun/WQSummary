@@ -15,7 +15,7 @@ struct WQSummaryApp: App {
             TabView(selection: $model.activeTab) {
                 ChatsView()
                     .tag(0)
-                    .tabItem { Label("会话", systemImage: "sparkles.rectangle.stack") }
+                    .tabItem { Label("会话", systemImage: "bubble.left.and.bubble.right") }
 
                 TodosView()
                     .tag(1)
@@ -24,15 +24,15 @@ struct WQSummaryApp: App {
 
                 InspirationsView()
                     .tag(2)
-                    .tabItem { Label("灵感", systemImage: "lightbulb.max") }
+                    .tabItem { Label("灵感", systemImage: "lightbulb") }
 
                 SummariesView()
                     .tag(3)
-                    .tabItem { Label("总结", systemImage: "doc.richtext") }
+                    .tabItem { Label("日报", systemImage: "doc.text") }
 
                 SettingsView()
                     .tag(4)
-                    .tabItem { Label("设置", systemImage: "slider.horizontal.3") }
+                    .tabItem { Label("设置", systemImage: "gearshape") }
             }
             .tint(WQTheme.accent)
             .preferredColorScheme(appearance.colorScheme)

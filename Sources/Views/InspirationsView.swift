@@ -1,8 +1,8 @@
 import SwiftUI
 
 enum InspirationsMode: String, CaseIterable {
-    case cards = "灵感卡片"
-    case qa = "AI 提问"
+    case cards = "灵感本"
+    case qa = "AI 问答"
 }
 
 struct InspirationsView: View {
@@ -42,19 +42,20 @@ struct InspirationsView: View {
 
                 VStack(spacing: 0) {
                     modeSwitchRow
-                        .padding(.horizontal, 15)
+                        .padding(.horizontal, 16)
                         .padding(.top, 8)
+                        .padding(.bottom, 6)
 
                     if mode == .cards {
                         cardsScrollView
                     } else {
                         QAPanelView(scope: .global, onSaveInspiration: { model.saveInspiration($0) })
-                            .padding(.horizontal, 15)
-                            .padding(.top, 10)
+                            .padding(.horizontal, 16)
+                            .padding(.top, 6)
                     }
                 }
             }
-            .navigationTitle("灵感票夹")
+            .navigationTitle(mode == .cards ? "灵感" : "AI 问答")
             .searchable(text: $searchText, prompt: "搜索观点、链接或标签")
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
@@ -68,7 +69,7 @@ struct InspirationsView: View {
                         Button {
                             showingNewNote = true
                         } label: {
-                            Image(systemName: "plus.circle.fill")
+                            Image(systemName: "plus")
                         }
                     }
                 }
@@ -88,44 +89,46 @@ struct InspirationsView: View {
     }
 
     private var modeSwitchRow: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 4) {
             ForEach(InspirationsMode.allCases, id: \.self) { m in
                 let active = (mode == m)
                 Button {
                     withAnimation(.snappy(duration: 0.18)) { mode = m }
                 } label: {
                     Text(m.rawValue)
-                        .font(.caption.weight(.bold))
-                        .padding(.horizontal, 13)
+                        .font(.subheadline.weight(active ? .semibold : .regular))
+                        .frame(maxWidth: .infinity)
                         .padding(.vertical, 7)
-                        .background(active ? WQTheme.accent : WQTheme.surfaceMuted)
-                        .foregroundStyle(active ? WQTheme.onAccent : .primary)
-                        .clipShape(Capsule())
+                        .background(active ? WQTheme.cardBackground : .clear)
+                        .foregroundStyle(active ? .primary : WQTheme.textSecondary)
+                        .clipShape(RoundedRectangle(cornerRadius: 8.5, style: .continuous))
                 }
                 .buttonStyle(.plain)
             }
-            Spacer()
         }
+        .padding(3)
+        .background(WQTheme.surfaceMuted)
+        .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
     }
 
     private var cardsScrollView: some View {
         ScrollView {
-            LazyVStack(spacing: 14) {
+            LazyVStack(spacing: 12) {
                 categoryBar
 
                 if let toastText {
                     Text(toastText)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(WQTheme.emerald)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(WQTheme.accent)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .rexCard(padding: 11)
+                        .rexCard(padding: 11, cornerRadius: 12)
                 }
 
                 if filteredCards.isEmpty {
                     emptyState
                 } else {
                     ForEach(filteredCards) { card in
-                        RexTicketInspirationCard(
+                        EditorialInspirationCard(
                             card: card,
                             onToggleStar: { model.toggleInspirationStar(card) },
                             onEdit: { editingCard = card },
@@ -138,27 +141,27 @@ struct InspirationsView: View {
                     }
                 }
             }
-            .padding(.horizontal, 15)
-            .padding(.top, 8)
+            .padding(.horizontal, 16)
+            .padding(.top, 6)
             .padding(.bottom, 30)
         }
     }
 
     private var categoryBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 ForEach(categories, id: \.self) { cat in
                     let active = (selectedCategory == cat)
                     Button {
                         withAnimation(.snappy(duration: 0.18)) { selectedCategory = cat }
                     } label: {
                         Text(cat)
-                            .font(.caption.weight(.bold))
-                            .padding(.horizontal, 13)
-                            .padding(.vertical, 7)
-                            .background(active ? WQTheme.accent : WQTheme.surfaceMuted)
-                            .foregroundStyle(active ? WQTheme.onAccent : .primary)
-                            .clipShape(Capsule())
+                            .font(.caption.weight(active ? .semibold : .regular))
+                            .padding(.horizontal, 11)
+                            .padding(.vertical, 6)
+                            .background(active ? WQTheme.accent.opacity(0.14) : Color.clear)
+                            .foregroundStyle(active ? WQTheme.accent : WQTheme.textSecondary)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }
                     .buttonStyle(.plain)
                 }
@@ -168,19 +171,19 @@ struct InspirationsView: View {
 
     private var emptyState: some View {
         VStack(spacing: 10) {
-            Image(systemName: "ticket.fill")
-                .font(.system(size: 36))
-                .foregroundStyle(WQTheme.violet)
-            Text("一张票，收好有价值的灵感")
-                .font(.headline)
-            Text("在「会话」页一键分析时，群里的精彩洞见、技术方案和分享文章会变成票根收藏在这里；也可以点右上角 + 手动新建。")
+            Image(systemName: "lightbulb")
+                .font(.system(size: 28, weight: .light))
+                .foregroundStyle(WQTheme.textSecondary)
+            Text("还没有灵感笔记")
+                .font(.subheadline.weight(.semibold))
+            Text("在「会话」页一键分析，精彩洞见与分享链接会自动沉淀于此；也可以点右上角 + 手动记录。")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(WQTheme.textSecondary)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 32)
-        .rexCard()
+        .padding(.vertical, 36)
+        .rexCard(padding: 18, cornerRadius: 16)
     }
 
     private static func formatMarkdown(_ c: InspirationCard) -> String {
@@ -192,9 +195,9 @@ struct InspirationsView: View {
     }
 }
 
-// MARK: - Rex Ticket Stub Inspiration Card (Inspired by Rex Screenshot 3)
+// MARK: - Clean Editorial Inspiration Card
 
-private struct RexTicketInspirationCard: View {
+private struct EditorialInspirationCard: View {
     let card: InspirationCard
     let onToggleStar: () -> Void
     let onEdit: () -> Void
@@ -203,109 +206,98 @@ private struct RexTicketInspirationCard: View {
 
     private static let dateFmt: DateFormatter = {
         let f = DateFormatter()
-        f.dateFormat = "yyyy.MM.dd HH:mm"
+        f.dateFormat = "MM/dd"
         return f
     }()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 11) {
+        VStack(alignment: .leading, spacing: 10) {
+            // Calm eyebrow
             HStack(spacing: 6) {
-                RexBadge(text: card.category, icon: "sparkles", color: WQTheme.violet)
-                RexBadge(text: card.chatName, color: .secondary)
+                Text(card.category)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(WQTheme.accent)
+                Text("· \(card.chatName)")
+                    .font(.caption)
+                    .foregroundStyle(WQTheme.textSecondary)
+                    .lineLimit(1)
                 Spacer()
-                Button(action: onEdit) {
-                    Image(systemName: "pencil.line")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                .buttonStyle(.plain)
-
+                Text(Self.dateFmt.string(from: card.msgTime ?? card.createdAt))
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(WQTheme.textSecondary)
                 Button(action: onToggleStar) {
                     Image(systemName: card.starred ? "star.fill" : "star")
-                        .foregroundStyle(card.starred ? WQTheme.amber : Color.secondary.opacity(0.45))
+                        .font(.caption)
+                        .foregroundStyle(card.starred ? WQTheme.amber : WQTheme.textSecondary.opacity(0.4))
                 }
                 .buttonStyle(.plain)
             }
 
             Text(card.title)
-                .font(.system(.headline, design: .rounded).weight(.bold))
+                .font(.system(size: 16.5, weight: .semibold))
+                .foregroundStyle(.primary)
 
             Text(card.content)
                 .font(.subheadline)
-                .foregroundStyle(.primary.opacity(0.92))
-                .lineSpacing(3.5)
+                .foregroundStyle(.primary.opacity(0.86))
+                .lineSpacing(4)
                 .textSelection(.enabled)
 
             if let urlStr = card.sourceURL, let url = URL(string: urlStr) {
                 Link(destination: url) {
                     HStack(spacing: 6) {
-                        Image(systemName: "arrow.up.right.square.fill")
-                            .foregroundStyle(WQTheme.teal)
+                        Image(systemName: "arrow.up.right")
+                            .font(.caption2.weight(.semibold))
                         Text(urlStr)
                             .font(.caption)
                             .lineLimit(1)
                         Spacer()
                     }
-                    .padding(.horizontal, 11)
+                    .padding(.horizontal, 10)
                     .padding(.vertical, 8)
-                    .background(WQTheme.teal.opacity(0.11))
-                    .foregroundStyle(WQTheme.teal)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .background(WQTheme.surfaceMuted)
+                    .foregroundStyle(WQTheme.accent)
+                    .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                 }
             }
 
             if !card.sourceQuote.isEmpty {
-                DisclosureGroup("原话摘录（\(card.sourceSender.isEmpty ? "群友" : card.sourceSender)）") {
-                    HStack(alignment: .top, spacing: 8) {
-                        RoundedRectangle(cornerRadius: 2)
-                            .fill(WQTheme.amber)
-                            .frame(width: 3)
-                        Text(card.sourceQuote)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .textSelection(.enabled)
-                    }
-                    .padding(.top, 4)
+                DisclosureGroup("原话摘录 · \(card.sourceSender.isEmpty ? "群友" : card.sourceSender)") {
+                    Text(card.sourceQuote)
+                        .font(.caption)
+                        .foregroundStyle(WQTheme.textSecondary)
+                        .padding(.top, 4)
+                        .textSelection(.enabled)
                 }
                 .font(.caption)
-                .tint(.secondary)
+                .tint(WQTheme.textSecondary)
             }
 
-            // Rex Ticket Stub Perforated Divider
-            RexTicketDivider()
+            HairlineDivider()
 
             HStack(spacing: 8) {
                 if !card.tags.isEmpty {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 5) {
-                            ForEach(card.tags, id: \.self) { tag in
-                                Text("#\(tag)")
-                                    .font(.system(size: 11, weight: .semibold, design: .rounded))
-                                    .foregroundStyle(WQTheme.violet)
-                            }
-                        }
-                    }
-                } else {
-                    Text(Self.dateFmt.string(from: card.msgTime ?? card.createdAt))
-                        .font(.system(size: 11, design: .monospaced))
-                        .foregroundStyle(.secondary)
+                    Text(card.tags.map { "#\($0)" }.joined(separator: "  "))
+                        .font(.caption2)
+                        .foregroundStyle(WQTheme.textSecondary)
+                        .lineLimit(1)
                 }
-
                 Spacer()
-
-                Button(action: onCopy) {
-                    Label("复制", systemImage: "doc.on.doc")
-                        .font(.caption2.weight(.bold))
-                }
-                .foregroundStyle(WQTheme.accent)
+                Button("编辑", action: onEdit)
+                    .font(.caption)
+                    .foregroundStyle(WQTheme.textSecondary)
+                    .buttonStyle(.plain)
+                Button("复制", action: onCopy)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(WQTheme.accent)
+                    .buttonStyle(.plain)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .rexCard(padding: 15, cornerRadius: 22)
+        .rexCard(padding: 16, cornerRadius: 16)
         .contextMenu {
-            Button("编辑标题与内容 ✎", systemImage: "pencil", action: onEdit)
+            Button("编辑", systemImage: "pencil", action: onEdit)
             Button("复制 Markdown", systemImage: "doc.on.doc", action: onCopy)
-            Button(card.starred ? "取消收藏" : "收藏票根", systemImage: "star", action: onToggleStar)
+            Button(card.starred ? "取消收藏" : "收藏", systemImage: "star", action: onToggleStar)
             Button("删除", systemImage: "trash", role: .destructive, action: onDelete)
         }
     }
@@ -337,7 +329,7 @@ private struct InspirationEditorSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("卡片标题（可自定义）", text: $title)
+                TextField("标题", text: $title)
                 TextField("核心想法 / 笔记", text: $content, axis: .vertical)
                     .lineLimit(4...9)
                 Picker("分类", selection: $category) {

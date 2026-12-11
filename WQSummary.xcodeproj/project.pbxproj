@@ -10,7 +10,6 @@
 		03C2D70FCA39174FA1D7D868 /* WQSummaryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DA84AEFA83AD3C57606DE4 /* WQSummaryApp.swift */; };
 		2797C7581D63E07A66F22B1C /* WCSandbox.m in Sources */ = {isa = PBXBuildFile; fileRef = 6B7EBF717A4A85DD21A106F6 /* WCSandbox.m */; };
 		3512C16EFFA66E5C8FEDC42A /* WCLSDatabase.m in Sources */ = {isa = PBXBuildFile; fileRef = 7CAF14CF137374161B32FC60 /* WCLSDatabase.m */; };
-		397EEA6F451D2DDC68843BDD /* BillingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD20F888FEB51994588F83D /* BillingView.swift */; };
 		43C0E382C33696FF48C78029 /* ZstdHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6839DC7907903A77D79ADC37 /* ZstdHelper.swift */; };
 		47C4F209A3C382896776AF9A /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3B3FF3D186DB7E7AB365FDE /* NotificationManager.swift */; };
 		48697E8D905CB3DF2FB602FA /* ImageOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BA5F5E65029231C86A5F43D /* ImageOCR.swift */; };
@@ -24,7 +23,6 @@
 		89EC39498EA35D345C86BD6D /* Pipelines.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B7FDFD92F037E5773C2301 /* Pipelines.swift */; };
 		93CFD7A9197394F3D1314D6F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D458B075034E1AEEBABF11 /* SettingsView.swift */; };
 		94202014071BD9240AE0185E /* QAEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AD4ADA409A602F0439A764 /* QAEngine.swift */; };
-		963E6FBEFB69687CE1D15163 /* Billing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C6BF02D3B97B4E3FD232376 /* Billing.swift */; };
 		97FEEDCE7E4DFB6FB6E84EF7 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E3952E7F664E2BCA0797281 /* Theme.swift */; };
 		99EABED833BD53452AC4FCFD /* wq_zstd.c in Sources */ = {isa = PBXBuildFile; fileRef = 019D4CF100963E47198EC012 /* wq_zstd.c */; };
 		9ED66438345949A295D84AA7 /* WeChatAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 872A28CEAB8FEBDC7DDE0903 /* WeChatAccess.swift */; };
@@ -63,7 +61,6 @@
 		84DA84AEFA83AD3C57606DE4 /* WQSummaryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WQSummaryApp.swift; sourceTree = "<group>"; };
 		851FE54CDDEBD7401D1D6079 /* QAView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QAView.swift; sourceTree = "<group>"; };
 		872A28CEAB8FEBDC7DDE0903 /* WeChatAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeChatAccess.swift; sourceTree = "<group>"; };
-		8C6BF02D3B97B4E3FD232376 /* Billing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Billing.swift; sourceTree = "<group>"; };
 		92F5D07A202014744B599773 /* WCLSDatabase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WCLSDatabase.h; sourceTree = "<group>"; };
 		992488B0AE1B202A0712A0CA /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		9E3952E7F664E2BCA0797281 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -78,7 +75,6 @@
 		CC4AE4D6D69FE9FDEF910BDD /* InspirationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspirationsView.swift; sourceTree = "<group>"; };
 		CCD7A5F4BBD1875950B4C914 /* WeChatParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeChatParser.swift; sourceTree = "<group>"; };
 		D4B7FDFD92F037E5773C2301 /* Pipelines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pipelines.swift; sourceTree = "<group>"; };
-		DCD20F888FEB51994588F83D /* BillingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingView.swift; sourceTree = "<group>"; };
 		ED92313CEE6428BC89EF27EA /* zstddeclib.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = zstddeclib.c; sourceTree = "<group>"; };
 		F3D458B075034E1AEEBABF11 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		FB4F0580C6D3C5633E3164FF /* SQLDB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SQLDB.swift; sourceTree = "<group>"; };
@@ -107,7 +103,6 @@
 		65677DF6918314966896085B /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				DCD20F888FEB51994588F83D /* BillingView.swift */,
 				2C8C84C1E3CDF3A7AFE32D80 /* ChatsView.swift */,
 				CC4AE4D6D69FE9FDEF910BDD /* InspirationsView.swift */,
 				851FE54CDDEBD7401D1D6079 /* QAView.swift */,
@@ -123,7 +118,6 @@
 			isa = PBXGroup;
 			children = (
 				608CED03DDA8A62AAFC1C7D5 /* AppModel.swift */,
-				8C6BF02D3B97B4E3FD232376 /* Billing.swift */,
 				A4AEE2734C355AE7B1483E27 /* Bridge.h */,
 				B798E7B047EA4E181658162D /* ChatRepo.swift */,
 				32539E6D9E801B6E4EF66FE3 /* DeepSeek.swift */,
@@ -248,8 +242,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				F9F792B5BDFF58648ABCE530 /* AppModel.swift in Sources */,
-				963E6FBEFB69687CE1D15163 /* Billing.swift in Sources */,
-				397EEA6F451D2DDC68843BDD /* BillingView.swift in Sources */,
 				E86EF40575D1046AA1396145 /* ChatRepo.swift in Sources */,
 				7FE37437F9942F5C63644BFD /* ChatsView.swift in Sources */,
 				4E8B02F77F2345EB8ABC523C /* DeepSeek.swift in Sources */,
@@ -289,12 +281,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = WQSummary.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.quan.wqsummary;
 				PRODUCT_NAME = WQSummary;
 				SDKROOT = iphoneos;
@@ -309,12 +301,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = WQSummary.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.quan.wqsummary;
 				PRODUCT_NAME = WQSummary;
 				SDKROOT = iphoneos;
