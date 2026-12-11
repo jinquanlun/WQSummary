@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		03C2D70FCA39174FA1D7D868 /* WQSummaryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DA84AEFA83AD3C57606DE4 /* WQSummaryApp.swift */; };
 		2797C7581D63E07A66F22B1C /* WCSandbox.m in Sources */ = {isa = PBXBuildFile; fileRef = 6B7EBF717A4A85DD21A106F6 /* WCSandbox.m */; };
+		2E5E6C278C43085B4CF63834 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AC20228588FE3094891B3D56 /* Assets.xcassets */; };
 		3512C16EFFA66E5C8FEDC42A /* WCLSDatabase.m in Sources */ = {isa = PBXBuildFile; fileRef = 7CAF14CF137374161B32FC60 /* WCLSDatabase.m */; };
 		43C0E382C33696FF48C78029 /* ZstdHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6839DC7907903A77D79ADC37 /* ZstdHelper.swift */; };
 		47C4F209A3C382896776AF9A /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3B3FF3D186DB7E7AB365FDE /* NotificationManager.swift */; };
@@ -69,6 +70,7 @@
 		A145602ED911A1003D2956A5 /* worse_query.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = worse_query.m; sourceTree = "<group>"; };
 		A4AEE2734C355AE7B1483E27 /* Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Bridge.h; sourceTree = "<group>"; };
 		ABFF4BDC55D04B6EE925D34F /* SummariesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummariesView.swift; sourceTree = "<group>"; };
+		AC20228588FE3094891B3D56 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B3B3FF3D186DB7E7AB365FDE /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		B419EC4DB02A8FB70B3324F0 /* wq_zstd.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = wq_zstd.h; sourceTree = "<group>"; };
 		B798E7B047EA4E181658162D /* ChatRepo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatRepo.swift; sourceTree = "<group>"; };
@@ -118,6 +120,7 @@
 			isa = PBXGroup;
 			children = (
 				608CED03DDA8A62AAFC1C7D5 /* AppModel.swift */,
+				AC20228588FE3094891B3D56 /* Assets.xcassets */,
 				A4AEE2734C355AE7B1483E27 /* Bridge.h */,
 				B798E7B047EA4E181658162D /* ChatRepo.swift */,
 				32539E6D9E801B6E4EF66FE3 /* DeepSeek.swift */,
@@ -229,6 +232,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2E5E6C278C43085B4CF63834 /* Assets.xcassets in Resources */,
 				C8CCA83CE5AF18A90098834D /* LICENSE-WCLab-GPL-3.0.txt in Resources */,
 				A35FAB45CBCBB8BD9CC3A8D1 /* README.md in Resources */,
 			);
@@ -281,12 +285,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = WQSummary.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.quan.wqsummary;
 				PRODUCT_NAME = WQSummary;
 				SDKROOT = iphoneos;
@@ -301,12 +305,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = WQSummary.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.quan.wqsummary;
 				PRODUCT_NAME = WQSummary;
 				SDKROOT = iphoneos;
