@@ -1,0 +1,483 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03C2D70FCA39174FA1D7D868 /* WQSummaryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DA84AEFA83AD3C57606DE4 /* WQSummaryApp.swift */; };
+		2797C7581D63E07A66F22B1C /* WCSandbox.m in Sources */ = {isa = PBXBuildFile; fileRef = 6B7EBF717A4A85DD21A106F6 /* WCSandbox.m */; };
+		3512C16EFFA66E5C8FEDC42A /* WCLSDatabase.m in Sources */ = {isa = PBXBuildFile; fileRef = 7CAF14CF137374161B32FC60 /* WCLSDatabase.m */; };
+		397EEA6F451D2DDC68843BDD /* BillingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD20F888FEB51994588F83D /* BillingView.swift */; };
+		43C0E382C33696FF48C78029 /* ZstdHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6839DC7907903A77D79ADC37 /* ZstdHelper.swift */; };
+		47C4F209A3C382896776AF9A /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3B3FF3D186DB7E7AB365FDE /* NotificationManager.swift */; };
+		48697E8D905CB3DF2FB602FA /* ImageOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BA5F5E65029231C86A5F43D /* ImageOCR.swift */; };
+		4B46BB31DC1F865C0872E2B2 /* MiniZip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7262508CB73627A92BA6E248 /* MiniZip.swift */; };
+		4E8B02F77F2345EB8ABC523C /* DeepSeek.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32539E6D9E801B6E4EF66FE3 /* DeepSeek.swift */; };
+		5576AE4C6C7FABDF96EECA34 /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FA2C847B4EC62430358DD80 /* LocalStore.swift */; };
+		6AD9AE701CBAAF9F180235E8 /* worse_query.m in Sources */ = {isa = PBXBuildFile; fileRef = A145602ED911A1003D2956A5 /* worse_query.m */; };
+		707925B3F8AC88488662AB7D /* SummariesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABFF4BDC55D04B6EE925D34F /* SummariesView.swift */; };
+		72F1DA526E5D2DDC60E91CFD /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 554207158EB1F3DE0320C3A9 /* Snapshot.swift */; };
+		7FE37437F9942F5C63644BFD /* ChatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C8C84C1E3CDF3A7AFE32D80 /* ChatsView.swift */; };
+		89EC39498EA35D345C86BD6D /* Pipelines.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4B7FDFD92F037E5773C2301 /* Pipelines.swift */; };
+		93CFD7A9197394F3D1314D6F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D458B075034E1AEEBABF11 /* SettingsView.swift */; };
+		94202014071BD9240AE0185E /* QAEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AD4ADA409A602F0439A764 /* QAEngine.swift */; };
+		963E6FBEFB69687CE1D15163 /* Billing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C6BF02D3B97B4E3FD232376 /* Billing.swift */; };
+		97FEEDCE7E4DFB6FB6E84EF7 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E3952E7F664E2BCA0797281 /* Theme.swift */; };
+		99EABED833BD53452AC4FCFD /* wq_zstd.c in Sources */ = {isa = PBXBuildFile; fileRef = 019D4CF100963E47198EC012 /* wq_zstd.c */; };
+		9ED66438345949A295D84AA7 /* WeChatAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 872A28CEAB8FEBDC7DDE0903 /* WeChatAccess.swift */; };
+		9EEA3CA58F699BB3CD632D09 /* SQLDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4F0580C6D3C5633E3164FF /* SQLDB.swift */; };
+		A0336A43BADFFECC14C14E05 /* InspirationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC4AE4D6D69FE9FDEF910BDD /* InspirationsView.swift */; };
+		A35FAB45CBCBB8BD9CC3A8D1 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 992488B0AE1B202A0712A0CA /* README.md */; };
+		B4AE0088D94F8C1B462F04FA /* QAView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 851FE54CDDEBD7401D1D6079 /* QAView.swift */; };
+		B58323EB5EDC5B9E35A5AB7E /* TodosView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595576AF28F7F47609F909E8 /* TodosView.swift */; };
+		C8CCA83CE5AF18A90098834D /* LICENSE-WCLab-GPL-3.0.txt in Resources */ = {isa = PBXBuildFile; fileRef = 801AA634BB30877594E84A53 /* LICENSE-WCLab-GPL-3.0.txt */; };
+		D3E54D1712D35B927EDD5E39 /* WCLSParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 5257BAC79E524A5E97151F37 /* WCLSParser.m */; };
+		E6567A6798E0AD9504C304C6 /* WeChatParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCD7A5F4BBD1875950B4C914 /* WeChatParser.swift */; };
+		E86EF40575D1046AA1396145 /* ChatRepo.swift in Sources */ = {isa = PBXBuildFile; fileRef = B798E7B047EA4E181658162D /* ChatRepo.swift */; };
+		ECEDB3BA814B5766AC0F6565 /* zstddeclib.c in Sources */ = {isa = PBXBuildFile; fileRef = ED92313CEE6428BC89EF27EA /* zstddeclib.c */; };
+		F9F792B5BDFF58648ABCE530 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608CED03DDA8A62AAFC1C7D5 /* AppModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		019D4CF100963E47198EC012 /* wq_zstd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = wq_zstd.c; sourceTree = "<group>"; };
+		1183FF76C2F1794333A00C55 /* WCSandbox.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WCSandbox.h; sourceTree = "<group>"; };
+		13F7F1B268533184FCCB33E0 /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
+		23F8E9124481E347A20EC852 /* worse_query.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = worse_query.h; sourceTree = "<group>"; };
+		25C5C3A03C79E1E979C7F9DF /* WCLSParser.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WCLSParser.h; sourceTree = "<group>"; };
+		2BA5F5E65029231C86A5F43D /* ImageOCR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageOCR.swift; sourceTree = "<group>"; };
+		2C8C84C1E3CDF3A7AFE32D80 /* ChatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatsView.swift; sourceTree = "<group>"; };
+		32539E6D9E801B6E4EF66FE3 /* DeepSeek.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepSeek.swift; sourceTree = "<group>"; };
+		5257BAC79E524A5E97151F37 /* WCLSParser.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WCLSParser.m; sourceTree = "<group>"; };
+		554207158EB1F3DE0320C3A9 /* Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snapshot.swift; sourceTree = "<group>"; };
+		595576AF28F7F47609F909E8 /* TodosView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodosView.swift; sourceTree = "<group>"; };
+		608CED03DDA8A62AAFC1C7D5 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		6839DC7907903A77D79ADC37 /* ZstdHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZstdHelper.swift; sourceTree = "<group>"; };
+		6B7EBF717A4A85DD21A106F6 /* WCSandbox.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WCSandbox.m; sourceTree = "<group>"; };
+		7262508CB73627A92BA6E248 /* MiniZip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniZip.swift; sourceTree = "<group>"; };
+		7CAF14CF137374161B32FC60 /* WCLSDatabase.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WCLSDatabase.m; sourceTree = "<group>"; };
+		7E1A2155B597DAADAF8ABCE4 /* WQSummary.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WQSummary.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		801AA634BB30877594E84A53 /* LICENSE-WCLab-GPL-3.0.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE-WCLab-GPL-3.0.txt"; sourceTree = "<group>"; };
+		84DA84AEFA83AD3C57606DE4 /* WQSummaryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WQSummaryApp.swift; sourceTree = "<group>"; };
+		851FE54CDDEBD7401D1D6079 /* QAView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QAView.swift; sourceTree = "<group>"; };
+		872A28CEAB8FEBDC7DDE0903 /* WeChatAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeChatAccess.swift; sourceTree = "<group>"; };
+		8C6BF02D3B97B4E3FD232376 /* Billing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Billing.swift; sourceTree = "<group>"; };
+		92F5D07A202014744B599773 /* WCLSDatabase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WCLSDatabase.h; sourceTree = "<group>"; };
+		992488B0AE1B202A0712A0CA /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		9E3952E7F664E2BCA0797281 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		9FA2C847B4EC62430358DD80 /* LocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStore.swift; sourceTree = "<group>"; };
+		A0AD4ADA409A602F0439A764 /* QAEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QAEngine.swift; sourceTree = "<group>"; };
+		A145602ED911A1003D2956A5 /* worse_query.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = worse_query.m; sourceTree = "<group>"; };
+		A4AEE2734C355AE7B1483E27 /* Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Bridge.h; sourceTree = "<group>"; };
+		ABFF4BDC55D04B6EE925D34F /* SummariesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummariesView.swift; sourceTree = "<group>"; };
+		B3B3FF3D186DB7E7AB365FDE /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		B419EC4DB02A8FB70B3324F0 /* wq_zstd.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = wq_zstd.h; sourceTree = "<group>"; };
+		B798E7B047EA4E181658162D /* ChatRepo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatRepo.swift; sourceTree = "<group>"; };
+		CC4AE4D6D69FE9FDEF910BDD /* InspirationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InspirationsView.swift; sourceTree = "<group>"; };
+		CCD7A5F4BBD1875950B4C914 /* WeChatParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeChatParser.swift; sourceTree = "<group>"; };
+		D4B7FDFD92F037E5773C2301 /* Pipelines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pipelines.swift; sourceTree = "<group>"; };
+		DCD20F888FEB51994588F83D /* BillingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingView.swift; sourceTree = "<group>"; };
+		ED92313CEE6428BC89EF27EA /* zstddeclib.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = zstddeclib.c; sourceTree = "<group>"; };
+		F3D458B075034E1AEEBABF11 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		FB4F0580C6D3C5633E3164FF /* SQLDB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SQLDB.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		037AD3CF64C9FD12E83AE745 /* zstd */ = {
+			isa = PBXGroup;
+			children = (
+				13F7F1B268533184FCCB33E0 /* LICENSE */,
+				019D4CF100963E47198EC012 /* wq_zstd.c */,
+				B419EC4DB02A8FB70B3324F0 /* wq_zstd.h */,
+				ED92313CEE6428BC89EF27EA /* zstddeclib.c */,
+			);
+			path = zstd;
+			sourceTree = "<group>";
+		};
+		3B56F30D293709EAAE8C6BC1 = {
+			isa = PBXGroup;
+			children = (
+				B3039DD507BC2284F61A6011 /* Sources */,
+				B6F8030E0C98B4F50C0FA339 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		65677DF6918314966896085B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DCD20F888FEB51994588F83D /* BillingView.swift */,
+				2C8C84C1E3CDF3A7AFE32D80 /* ChatsView.swift */,
+				CC4AE4D6D69FE9FDEF910BDD /* InspirationsView.swift */,
+				851FE54CDDEBD7401D1D6079 /* QAView.swift */,
+				F3D458B075034E1AEEBABF11 /* SettingsView.swift */,
+				ABFF4BDC55D04B6EE925D34F /* SummariesView.swift */,
+				9E3952E7F664E2BCA0797281 /* Theme.swift */,
+				595576AF28F7F47609F909E8 /* TodosView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		B3039DD507BC2284F61A6011 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				608CED03DDA8A62AAFC1C7D5 /* AppModel.swift */,
+				8C6BF02D3B97B4E3FD232376 /* Billing.swift */,
+				A4AEE2734C355AE7B1483E27 /* Bridge.h */,
+				B798E7B047EA4E181658162D /* ChatRepo.swift */,
+				32539E6D9E801B6E4EF66FE3 /* DeepSeek.swift */,
+				2BA5F5E65029231C86A5F43D /* ImageOCR.swift */,
+				9FA2C847B4EC62430358DD80 /* LocalStore.swift */,
+				7262508CB73627A92BA6E248 /* MiniZip.swift */,
+				B3B3FF3D186DB7E7AB365FDE /* NotificationManager.swift */,
+				D4B7FDFD92F037E5773C2301 /* Pipelines.swift */,
+				A0AD4ADA409A602F0439A764 /* QAEngine.swift */,
+				554207158EB1F3DE0320C3A9 /* Snapshot.swift */,
+				FB4F0580C6D3C5633E3164FF /* SQLDB.swift */,
+				872A28CEAB8FEBDC7DDE0903 /* WeChatAccess.swift */,
+				CCD7A5F4BBD1875950B4C914 /* WeChatParser.swift */,
+				84DA84AEFA83AD3C57606DE4 /* WQSummaryApp.swift */,
+				6839DC7907903A77D79ADC37 /* ZstdHelper.swift */,
+				C9A9A25D894C0793CDE944F8 /* Vendor */,
+				65677DF6918314966896085B /* Views */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		B6F8030E0C98B4F50C0FA339 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7E1A2155B597DAADAF8ABCE4 /* WQSummary.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C9A9A25D894C0793CDE944F8 /* Vendor */ = {
+			isa = PBXGroup;
+			children = (
+				CB0E07E12FAB3F718CE71305 /* WCLab */,
+				037AD3CF64C9FD12E83AE745 /* zstd */,
+			);
+			path = Vendor;
+			sourceTree = "<group>";
+		};
+		CB0E07E12FAB3F718CE71305 /* WCLab */ = {
+			isa = PBXGroup;
+			children = (
+				801AA634BB30877594E84A53 /* LICENSE-WCLab-GPL-3.0.txt */,
+				992488B0AE1B202A0712A0CA /* README.md */,
+				92F5D07A202014744B599773 /* WCLSDatabase.h */,
+				7CAF14CF137374161B32FC60 /* WCLSDatabase.m */,
+				25C5C3A03C79E1E979C7F9DF /* WCLSParser.h */,
+				5257BAC79E524A5E97151F37 /* WCLSParser.m */,
+				1183FF76C2F1794333A00C55 /* WCSandbox.h */,
+				6B7EBF717A4A85DD21A106F6 /* WCSandbox.m */,
+				23F8E9124481E347A20EC852 /* worse_query.h */,
+				A145602ED911A1003D2956A5 /* worse_query.m */,
+			);
+			path = WCLab;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		ABDC2A03558DBD3BF728EA2E /* WQSummary */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 917DD48E4CD49A91714B5401 /* Build configuration list for PBXNativeTarget "WQSummary" */;
+			buildPhases = (
+				D362D60C0B5C46C69776CE49 /* Sources */,
+				8203BADA71321ED2A5352183 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WQSummary;
+			packageProductDependencies = (
+			);
+			productName = WQSummary;
+			productReference = 7E1A2155B597DAADAF8ABCE4 /* WQSummary.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F69E343193558261737DBA68 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 756E50768F5C019B6F4182F5 /* Build configuration list for PBXProject "WQSummary" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3B56F30D293709EAAE8C6BC1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B6F8030E0C98B4F50C0FA339 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ABDC2A03558DBD3BF728EA2E /* WQSummary */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8203BADA71321ED2A5352183 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8CCA83CE5AF18A90098834D /* LICENSE-WCLab-GPL-3.0.txt in Resources */,
+				A35FAB45CBCBB8BD9CC3A8D1 /* README.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D362D60C0B5C46C69776CE49 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F9F792B5BDFF58648ABCE530 /* AppModel.swift in Sources */,
+				963E6FBEFB69687CE1D15163 /* Billing.swift in Sources */,
+				397EEA6F451D2DDC68843BDD /* BillingView.swift in Sources */,
+				E86EF40575D1046AA1396145 /* ChatRepo.swift in Sources */,
+				7FE37437F9942F5C63644BFD /* ChatsView.swift in Sources */,
+				4E8B02F77F2345EB8ABC523C /* DeepSeek.swift in Sources */,
+				48697E8D905CB3DF2FB602FA /* ImageOCR.swift in Sources */,
+				A0336A43BADFFECC14C14E05 /* InspirationsView.swift in Sources */,
+				5576AE4C6C7FABDF96EECA34 /* LocalStore.swift in Sources */,
+				4B46BB31DC1F865C0872E2B2 /* MiniZip.swift in Sources */,
+				47C4F209A3C382896776AF9A /* NotificationManager.swift in Sources */,
+				89EC39498EA35D345C86BD6D /* Pipelines.swift in Sources */,
+				94202014071BD9240AE0185E /* QAEngine.swift in Sources */,
+				B4AE0088D94F8C1B462F04FA /* QAView.swift in Sources */,
+				9EEA3CA58F699BB3CD632D09 /* SQLDB.swift in Sources */,
+				93CFD7A9197394F3D1314D6F /* SettingsView.swift in Sources */,
+				72F1DA526E5D2DDC60E91CFD /* Snapshot.swift in Sources */,
+				707925B3F8AC88488662AB7D /* SummariesView.swift in Sources */,
+				97FEEDCE7E4DFB6FB6E84EF7 /* Theme.swift in Sources */,
+				B58323EB5EDC5B9E35A5AB7E /* TodosView.swift in Sources */,
+				3512C16EFFA66E5C8FEDC42A /* WCLSDatabase.m in Sources */,
+				D3E54D1712D35B927EDD5E39 /* WCLSParser.m in Sources */,
+				2797C7581D63E07A66F22B1C /* WCSandbox.m in Sources */,
+				03C2D70FCA39174FA1D7D868 /* WQSummaryApp.swift in Sources */,
+				9ED66438345949A295D84AA7 /* WeChatAccess.swift in Sources */,
+				E6567A6798E0AD9504C304C6 /* WeChatParser.swift in Sources */,
+				43C0E382C33696FF48C78029 /* ZstdHelper.swift in Sources */,
+				6AD9AE701CBAAF9F180235E8 /* worse_query.m in Sources */,
+				99EABED833BD53452AC4FCFD /* wq_zstd.c in Sources */,
+				ECEDB3BA814B5766AC0F6565 /* zstddeclib.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		04B96717AED72C3E2D1C3407 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WQSummary.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 10;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.quan.wqsummary;
+				PRODUCT_NAME = WQSummary;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Sources/Bridge.h;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C61922ADF818A981EB382B4B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WQSummary.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 10;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.quan.wqsummary;
+				PRODUCT_NAME = WQSummary;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Sources/Bridge.h;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D6054F92ABE44A46A49B4B48 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = WQSummary;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F1356D523516F871BF8EE2C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = WQSummary;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		756E50768F5C019B6F4182F5 /* Build configuration list for PBXProject "WQSummary" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6054F92ABE44A46A49B4B48 /* Debug */,
+				F1356D523516F871BF8EE2C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		917DD48E4CD49A91714B5401 /* Build configuration list for PBXNativeTarget "WQSummary" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04B96717AED72C3E2D1C3407 /* Debug */,
+				C61922ADF818A981EB382B4B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F69E343193558261737DBA68 /* Project object */;
+}

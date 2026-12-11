@@ -1,0 +1,27 @@
+# Build & IPA artifacts
+build/
+ipa/
+*.ipa
+*.xcarchive
+*.dSYM.zip
+*.dSYM
+
+# Xcode user-specific state
+*.xcuserdata/
+xcuserdata/
+*.xcworkspace/xcuserdata/
+project.xcworkspace/xcuserdata/
+
+# macOS & Editor noise
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*~
+
+# Local DBs, secrets & scratch
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
