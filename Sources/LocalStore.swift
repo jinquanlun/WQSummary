@@ -511,7 +511,7 @@ struct SummaryDigest: Codable, Hashable {
             }
             body += "</div></section>"
         }
-        body += "<footer>由 WQSummary 生成 · \(fmt.string(from: createdAt))</footer>"
+        body += "<footer>由 Wesum 生成 · \(fmt.string(from: createdAt))</footer>"
 
         return """
         <!DOCTYPE html>

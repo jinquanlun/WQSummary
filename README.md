@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/cover.jpg" alt="WQSummary Cover" width="100%" />
+  <img src="assets/cover.jpg" alt="Wesum Cover" width="100%" />
 </p>
 
-# WQSummary — 微信聊天 AI 日报 · 待办 · 灵感 · 问答助手 (iOS)
+# Wesum — 微信聊天 AI 日报 · 待办 · 灵感 · 问答助手 (iOS)
 
 > 直接在 iPhone 本地读取微信聊天数据库，结合任意 **OpenAI 兼容大模型**（DeepSeek / OpenAI / Gemini / OpenRouter / 硅基流动 / 火山方舟 / 通义千问 / 本地 Ollama 等），一键生成**群聊日报、待办提醒、灵感笔记与本地缓存 AI 问答**。
 
@@ -28,7 +28,7 @@
 
 ## 一、直接下载 IPA 安装（无需编译）
 
-1. 前往本仓库右侧 [**Releases**](../../releases/latest) 页面，下载最新的 **`WQSummary-unsigned.ipa`**。
+1. 前往本仓库右侧 [**Releases**](../../releases/latest) 页面，下载最新的 **`Wesum-unsigned.ipa`**。
 2. 使用 **保留 App Group 权限的签名工具** 安装到 iPhone：
    - **AltStore / SideStore / Sideloadly（付费账号）/ Impactor**
    - ⚠️ 请确保签名工具**保留** `com.apple.security.application-groups`（App Group）权限，否则无法直接访问微信容器（仍可使用手动导入数据库模式）。
@@ -48,7 +48,7 @@ cd WQSummary
 
 > 环境要求：macOS + Xcode（iOS 17+ SDK），可选 `brew install xcodegen`（仓库已提交 `WQSummary.xcodeproj`，未安装 XcodeGen 也可直接构建）。
 >
-> 构建产物默认输出至：`./WQSummary-unsigned.ipa`
+> 构建产物默认输出至：`./Wesum-unsigned.ipa`
 
 ---
 

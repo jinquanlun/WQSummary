@@ -11,7 +11,7 @@ settings:
     CODE_SIGN_IDENTITY: ""
     GENERATE_INFOPLIST_FILE: YES
     INFOPLIST_KEY_UILaunchScreen_Generation: YES
-    INFOPLIST_KEY_CFBundleDisplayName: WQSummary
+    INFOPLIST_KEY_CFBundleDisplayName: Wesum
     TARGETED_DEVICE_FAMILY: "1"
 targets:
   WQSummary:
@@ -21,9 +21,9 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.quan.wqsummary
-        PRODUCT_NAME: WQSummary
-        MARKETING_VERSION: "1.0.3"
-        CURRENT_PROJECT_VERSION: "13"
+        PRODUCT_NAME: Wesum
+        MARKETING_VERSION: "1.0.4"
+        CURRENT_PROJECT_VERSION: "14"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_OBJC_BRIDGING_HEADER: Sources/Bridge.h
         CODE_SIGN_ENTITLEMENTS: WQSummary.entitlements
