@@ -120,6 +120,17 @@ struct ChatSessionStats {
     let topSpeakers: [SummaryDigest.SpeakerStat]
     let nightOwl: SummaryDigest.NightOwl?
 
+    private static func cleanSpeakerName(_ raw: String) -> String {
+        let invisible: Set<UnicodeScalar> = [
+            "\u{200B}", "\u{200C}", "\u{200D}", "\u{200E}", "\u{200F}",
+            "\u{FEFF}", "\u{3164}", "\u{115F}", "\u{1160}", "\u{00A0}", "\u{2800}"
+        ]
+        let filtered = String(raw.unicodeScalars.filter { scalar in
+            !invisible.contains(scalar) && !CharacterSet.controlCharacters.contains(scalar)
+        }).trimmingCharacters(in: .whitespacesAndNewlines)
+        return filtered.isEmpty ? "匿名群友" : filtered
+    }
+
     static func compute(from msgs: [Msg], maxSpeakers: Int = 5) -> ChatSessionStats {
         guard !msgs.isEmpty else {
             return ChatSessionStats(totalMessages: 0, activeUserCount: 0, timeSpan: "", topSpeakers: [], nightOwl: nil)
@@ -127,8 +138,7 @@ struct ChatSessionStats {
 
         var counts: [String: Int] = [:]
         for m in msgs {
-            let name = m.sender.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !name.isEmpty else { continue }
+            let name = cleanSpeakerName(m.sender)
             counts[name, default: 0] += 1
         }
 
@@ -169,8 +179,7 @@ struct ChatSessionStats {
             let isLate = (h >= 23 || h < 6)
             guard isLate else { continue }
             let score = (h >= 23 ? (h - 23) : (h + 1)) * 60 + min
-            let sender = m.sender.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !sender.isEmpty else { continue }
+            let sender = cleanSpeakerName(m.sender)
             var acc = owls[sender] ?? OwlAcc()
             acc.lateCount += 1
             if score >= acc.latestScore {

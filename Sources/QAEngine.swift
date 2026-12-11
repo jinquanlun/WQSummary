@@ -1,17 +1,17 @@
 import Foundation
 
-// MARK: - Local Keyword Extraction (no full CJK segmentation, best-effort substrings)
+// MARK: - Local Keyword Extraction
 
 enum QAKeywordExtractor {
     private static let stopwords: Set<String> = [
         "的", "了", "吗", "呢", "是", "在", "和", "与", "我", "你", "他", "她", "它",
         "们", "这", "那", "都", "也", "就", "还", "上", "下", "有", "没", "谁", "什么",
         "哪些", "最近", "关于", "一下", "请", "帮", "我们", "大家", "群里", "曾", "曾经",
-        "怎么", "为什么", "多少", "几个", "一个", "可以", "能不能"
+        "怎么", "为什么", "多少", "几个", "一个", "可以", "能不能", "总结", "展开", "说说"
     ]
 
     /// Splits into contiguous letter/number runs, then generates 2-4 char n-grams for longer
-    /// runs so CJK substrings (e.g. "可转债" inside a sentence with no spaces) can still match.
+    /// runs so CJK substrings (e.g. "可转债") can match without a full tokenizer.
     static func extract(_ question: String, maxKeywords: Int = 8) -> [String] {
         let cleaned = question.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleaned.isEmpty else { return [] }
@@ -65,49 +65,119 @@ struct QAAnswer {
     let suggestedTitle: String?
 }
 
-enum QAScope {
+enum QAScope: Equatable {
     case global
+    case watched([ChatItem])
     case chat(ChatItem)
 
     var chatID: String? {
         if case .chat(let c) = self { return c.id }
         return nil
     }
+
+    var allowedChatIDs: Set<String>? {
+        switch self {
+        case .global: return nil
+        case .watched(let list): return Set(list.map(\.id))
+        case .chat(let c): return [c.id]
+        }
+    }
+
+    var displayLabel: String {
+        switch self {
+        case .global: return "全部已缓存会话"
+        case .watched(let list): return "仅重点关注 (\(list.count))"
+        case .chat(let c): return c.name
+        }
+    }
+
+    static func == (lhs: QAScope, rhs: QAScope) -> Bool {
+        switch (lhs, rhs) {
+        case (.global, .global): return true
+        case (.watched(let a), .watched(let b)): return a.map(\.id) == b.map(\.id)
+        case (.chat(let a), .chat(let b)): return a.id == b.id
+        default: return false
+        }
+    }
 }
 
-// MARK: - Retrieval + DeepSeek Q&A
+struct QAScopeStats {
+    let cachedMessages: Int
+    let summaries: Int
+    let inspirations: Int
+}
+
+// MARK: - Retrieval + Multi-Turn LLM Q&A
 
 enum QAEngine {
-    private static let maxContextChars = 9_000
+    private static let maxContextChars = 10_000
 
-    static func ask(question: String, scope: QAScope, chats: [ChatItem], client: DeepSeekClient) async throws -> QAAnswer {
+    static func scopeStats(scope: QAScope) -> QAScopeStats {
+        let accountKey = Snapshot.currentAccountKey
+        let countsByChat = LocalStore.shared.cachedMessageCounts(accountID: accountKey)
+        let allowed = scope.allowedChatIDs
+
+        let msgCount: Int
+        if let allowed {
+            msgCount = countsByChat.filter { allowed.contains($0.key) }.values.reduce(0, +)
+        } else {
+            msgCount = countsByChat.values.reduce(0, +)
+        }
+
+        let sumCount = LocalStore.shared.listSummaries().filter { rec in
+            guard let allowed else { return true }
+            return allowed.contains(rec.chatID)
+        }.count
+
+        let inspCount = LocalStore.shared.listInspirations().filter { card in
+            guard let allowed else { return true }
+            return allowed.contains(card.chatID)
+        }.count
+
+        return QAScopeStats(cachedMessages: msgCount, summaries: sumCount, inspirations: inspCount)
+    }
+
+    static func ask(question: String,
+                    scope: QAScope,
+                    chats: [ChatItem],
+                    history: [(role: String, content: String)] = [],
+                    client: DeepSeekClient) async throws -> QAAnswer {
         let trimmed = question.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw AppError.api("问题不能为空") }
-        let (context, citations) = buildContext(question: trimmed, scope: scope, chats: chats)
+
+        // Combine current question + previous user question for retrieval on follow-up turns
+        let retrievalQuery = ([history.last(where: { $0.role == "user" })?.content, trimmed])
+            .compactMap { $0 }
+            .joined(separator: " ")
+
+        let (context, citations) = buildContext(question: retrievalQuery, scope: scope, chats: chats)
         guard !context.isEmpty else {
             return QAAnswer(
-                text: "本地缓存里没有找到跟这个问题相关的聊天记录、总结或灵感卡片。试试换个关键词，或者先在「会话」页分析/缓存一下相关的群。",
+                text: "当前范围「\(scope.displayLabel)」的本地缓存里还没有找到可用资料。你可以先切到其他范围，或在「会话」页打开/分析一次对应的群聊来建立本地缓存。",
                 citations: [], suggestedTitle: nil
             )
         }
 
-        let scopeLabel: String
-        switch scope {
-        case .global: scopeLabel = "全部会话"
-        case .chat(let c): scopeLabel = c.name
-        }
-
         let system = """
-        你是基于用户本地微信聊天缓存的问答助手。只依据下面提供的「本地资料」回答，严禁编造资料外的事实；资料不足时要明确说资料里没有找到，不要猜测。
-        回答要点：直接给结论，再给必要的细节支撑；引用资料时点出是谁说的、大致什么时候，字符串内若需要引用请用中文引号“”代替英文引号以免破坏 JSON。
-        只输出一个合法 JSON 对象：{"answer":"回答正文（可用\\n换行，不要用markdown标题）","suggested_title":"如果这个回答值得存成灵感卡片，给一个<=20字的标题；否则空字符串"}
+        你是基于用户本地微信聊天缓存的问答助手。只依据下面提供的「本地资料」回答，严禁编造资料外的事实；资料不足时请如实说明，不要猜测。
+        回答规范：先给直接结论，再用清晰的分条要点补充细节（点出是谁说的、大致时间）；字符串内若需要引号请用中文引号“”代替英文引号以免破坏 JSON。
+        只输出一个合法 JSON 对象：{"answer":"回答正文（可用\\n换行，可用 - 分条）","suggested_title":"如果这个回答有长期收藏价值，给一个<=20字的标题；否则空字符串"}
         """
-        let user = "问题范围：\(scopeLabel)\n问题：\(trimmed)\n\n本地资料（按时间倒序，可能包含聊天原文、历史总结、灵感卡片）：\n\(context)"
 
-        let dict = try await client.chatJSONObject([
-            ["role": "system", "content": system],
-            ["role": "user", "content": user],
-        ], temperature: 0.2)
+        var payloadMessages: [[String: String]] = [["role": "system", "content": system]]
+        for turn in history.suffix(6) {
+            payloadMessages.append(["role": turn.role, "content": turn.content])
+        }
+        let userContent = """
+        检索范围：\(scope.displayLabel)
+        当前问题：\(trimmed)
+
+        本地资料（含聊天记录、历史日报、灵感笔记）：
+        \(context)
+        """
+        payloadMessages.append(["role": "user", "content": userContent])
+
+        let dict = try await client.chatJSONObject(payloadMessages, temperature: 0.2)
 
         let answerText = FlexibleJSON.string(dict["answer"]) ?? "没能生成回答，请重试。"
         let suggested = FlexibleJSON.string(dict["suggested_title"])
@@ -118,63 +188,102 @@ enum QAEngine {
         let accountKey = Snapshot.currentAccountKey
         let chatNames = Dictionary(uniqueKeysWithValues: chats.map { ($0.id, $0.name) })
         let keywords = QAKeywordExtractor.extract(question)
+        let allowed = scope.allowedChatIDs
 
         var lines: [String] = []
         var citations: [QACitation] = []
+        var seenLines: Set<String> = []
         var usedChars = 0
 
-        func addLine(_ s: String, chatName: String, sender: String, time: Date?) {
-            guard usedChars < maxContextChars else { return }
+        func addLine(_ s: String, chatName: String, sender: String, quote: String, time: Date?) {
+            guard usedChars < maxContextChars, seenLines.insert(s).inserted else { return }
             lines.append(s)
             usedChars += s.count
-            if citations.count < 6 {
-                citations.append(QACitation(chatName: chatName, sender: sender, quote: String(s.prefix(140)), time: time))
+            if citations.count < 8 {
+                citations.append(QACitation(chatName: chatName, sender: sender, quote: String(quote.prefix(160)), time: time))
             }
         }
 
-        // 1. Keyword-matched raw messages from the local Tier-2 cache.
+        // 1. Keyword-matched raw messages from Tier-2 cache
+        var rawHitCount = 0
         if !keywords.isEmpty {
-            let hits: [LocalStore.MessageHit]
+            let rawHits: [LocalStore.MessageHit]
             switch scope {
             case .global:
-                hits = LocalStore.shared.searchMessages(keywords: keywords, accountID: accountKey, limit: 240)
+                rawHits = LocalStore.shared.searchMessages(keywords: keywords, accountID: accountKey, limit: 240)
+            case .watched:
+                rawHits = LocalStore.shared.searchMessages(keywords: keywords, accountID: accountKey, limit: 360)
+                    .filter { allowed?.contains($0.chatID) == true }
             case .chat(let chat):
-                hits = LocalStore.shared.searchMessages(keywords: keywords, accountID: accountKey, chatID: chat.id, limit: 240)
+                rawHits = LocalStore.shared.searchMessages(keywords: keywords, accountID: accountKey, chatID: chat.id, limit: 240)
             }
-            for hit in hits.sorted(by: { $0.msg.time > $1.msg.time }).prefix(120) {
+            for hit in rawHits.sorted(by: { $0.msg.time > $1.msg.time }).prefix(110) {
                 let cname = chatNames[hit.chatID] ?? "未知会话"
                 addLine("[\(cname) · \(hit.msg.sender) · \(formatted(hit.msg.time))] \(hit.msg.text)",
-                        chatName: cname, sender: hit.msg.sender, time: hit.msg.time)
-            }
-        } else if case .chat(let chat) = scope {
-            // No usable keywords (generic question): fall back to this chat's recent cache.
-            let recent = LocalStore.shared.loadCachedMessages(accountID: accountKey, chatID: chat.id, limitLatest: 150)
-            for m in recent.sorted(by: { $0.time > $1.time }) {
-                addLine("[\(chat.name) · \(m.sender) · \(formatted(m.time))] \(m.text)", chatName: chat.name, sender: m.sender, time: m.time)
+                        chatName: cname, sender: hit.msg.sender, quote: hit.msg.text, time: hit.msg.time)
+                rawHitCount += 1
             }
         }
 
-        // 2. Relevant historical summaries (already condensed knowledge).
-        let relevantSummaries = LocalStore.shared.listSummaries().filter { rec in
-            if let cid = scope.chatID { return rec.chatID == cid }
-            guard !keywords.isEmpty else { return false }
-            let haystack = (rec.digest?.headline ?? "") + (rec.digest?.topics.map(\.detail).joined() ?? "") + rec.markdown
+        // 2. Relevant (or recent fallback) historical summaries
+        let allSummaries = LocalStore.shared.listSummaries().filter { rec in
+            guard let allowed else { return true }
+            return allowed.contains(rec.chatID)
+        }
+        var matchedSummaries = allSummaries.filter { rec in
+            guard !keywords.isEmpty else { return true }
+            let haystack = rec.chatName + (rec.digest?.headline ?? "") + (rec.digest?.topics.map { $0.title + $0.detail }.joined() ?? "") + rec.markdown
             return keywords.contains { haystack.localizedCaseInsensitiveContains($0) }
-        }.prefix(5)
-        for rec in relevantSummaries {
-            let headline = rec.digest?.headline ?? String(rec.markdown.prefix(80))
-            addLine("[\(rec.chatName) · 历史总结 · \(rec.windowLabel)] \(headline)", chatName: rec.chatName, sender: "历史总结", time: rec.createdAt)
+        }
+        if matchedSummaries.isEmpty {
+            // Broad question fallback: include most recent summaries in scope
+            matchedSummaries = Array(allSummaries.prefix(5))
+        }
+        for rec in matchedSummaries.prefix(6) {
+            let headline = rec.digest?.headline ?? String(rec.markdown.prefix(120))
+            let topicSnippets = (rec.digest?.topics.prefix(3).map { "\($0.title)：\($0.detail.prefix(80))" } ?? []).joined(separator: "；")
+            let body = topicSnippets.isEmpty ? headline : "\(headline)（\(topicSnippets)）"
+            addLine("[\(rec.chatName) · 群日报 · \(rec.windowLabel)] \(body)",
+                    chatName: rec.chatName, sender: "历史日报", quote: headline, time: rec.createdAt)
         }
 
-        // 3. Relevant saved inspiration cards.
-        let relevantCards = LocalStore.shared.listInspirations().filter { card in
-            if let cid = scope.chatID { return card.chatID == cid }
-            guard !keywords.isEmpty else { return false }
+        // 3. Relevant (or recent fallback) saved inspirations
+        let allCards = LocalStore.shared.listInspirations().filter { card in
+            guard let allowed else { return true }
+            return allowed.contains(card.chatID)
+        }
+        var matchedCards = allCards.filter { card in
+            guard !keywords.isEmpty else { return true }
             let haystack = card.title + card.content + card.tags.joined()
             return keywords.contains { haystack.localizedCaseInsensitiveContains($0) }
-        }.prefix(5)
-        for card in relevantCards {
-            addLine("[\(card.chatName) · 灵感卡片] \(card.title)：\(card.content)", chatName: card.chatName, sender: "灵感卡片", time: card.msgTime ?? card.createdAt)
+        }
+        if matchedCards.isEmpty && rawHitCount == 0 {
+            matchedCards = Array(allCards.prefix(5))
+        }
+        for card in matchedCards.prefix(5) {
+            addLine("[\(card.chatName) · 灵感笔记] \(card.title)：\(card.content)",
+                    chatName: card.chatName, sender: "灵感笔记", quote: "\(card.title)：\(card.content)", time: card.msgTime ?? card.createdAt)
+        }
+
+        // 4. Recent message fallback when broad question had no keyword hits
+        if rawHitCount == 0 {
+            let fallbackChats: [ChatItem]
+            switch scope {
+            case .chat(let c):
+                fallbackChats = [c]
+            case .watched(let list):
+                fallbackChats = Array(list.prefix(4))
+            case .global:
+                fallbackChats = Array(chats.filter { $0.cachedMessageCount > 0 }.prefix(4))
+            }
+            let perChatLimit = max(30, 120 / max(1, fallbackChats.count))
+            for chat in fallbackChats {
+                let recent = LocalStore.shared.loadCachedMessages(accountID: accountKey, chatID: chat.id, limitLatest: perChatLimit)
+                for m in recent.sorted(by: { $0.time > $1.time }) {
+                    addLine("[\(chat.name) · \(m.sender) · \(formatted(m.time))] \(m.text)",
+                            chatName: chat.name, sender: m.sender, quote: m.text, time: m.time)
+                }
+            }
         }
 
         return (lines.joined(separator: "\n"), citations)

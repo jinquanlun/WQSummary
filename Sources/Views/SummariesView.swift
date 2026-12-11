@@ -585,7 +585,9 @@ struct SummaryDetailSheet: View {
                                 .clipShape(Circle())
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(sp.name).font(.subheadline.weight(.semibold))
+                                let displaySpeaker = sp.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                                Text(displaySpeaker.isEmpty ? "匿名群友" : displaySpeaker)
+                                    .font(.subheadline.weight(.semibold))
                                 let note = (sp.traits + sp.words.map { "“\($0)”" }).joined(separator: " · ")
                                 if !note.isEmpty {
                                     Text(note).font(.caption2).foregroundStyle(WQTheme.textSecondary).lineLimit(1)

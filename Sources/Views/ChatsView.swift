@@ -1132,7 +1132,7 @@ private struct ChatWorkspaceSheet: View {
             }
             .sheet(isPresented: $showingQA) {
                 NavigationStack {
-                    QAPanelView(scope: .chat(chat), onSaveInspiration: { model.saveInspiration($0) })
+                    QAPanelView(scope: .chat(chat), allowScopeSwitching: false, onSaveInspiration: { model.saveInspiration($0) })
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
                         .background(WQTheme.pageBackground)

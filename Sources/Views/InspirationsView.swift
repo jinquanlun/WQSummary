@@ -48,15 +48,15 @@ struct InspirationsView: View {
 
                     if mode == .cards {
                         cardsScrollView
+                            .searchable(text: $searchText, prompt: "搜索观点、链接或标签")
                     } else {
-                        QAPanelView(scope: .global, onSaveInspiration: { model.saveInspiration($0) })
+                        QAPanelView(scope: .global, allowScopeSwitching: true, onSaveInspiration: { model.saveInspiration($0) })
                             .padding(.horizontal, 16)
                             .padding(.top, 6)
                     }
                 }
             }
             .navigationTitle(mode == .cards ? "灵感" : "AI 问答")
-            .searchable(text: $searchText, prompt: "搜索观点、链接或标签")
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if mode == .cards {

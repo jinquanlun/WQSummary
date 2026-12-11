@@ -199,40 +199,53 @@ struct WrapFlowLayout: Layout {
     var spacing: CGFloat = 7
     var lineSpacing: CGFloat = 7
 
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let maxWidth = proposal.width ?? .infinity
+    private struct LayoutResult {
+        var size: CGSize
+        var frames: [CGRect]
+    }
+
+    private func compute(width: CGFloat, subviews: Subviews) -> LayoutResult {
+        let limit = (width.isFinite && width > 0) ? width : CGFloat.greatestFiniteMagnitude
         var x: CGFloat = 0
         var y: CGFloat = 0
         var rowHeight: CGFloat = 0
+        var maxRowWidth: CGFloat = 0
+        var frames: [CGRect] = []
+        frames.reserveCapacity(subviews.count)
 
         for sub in subviews {
-            let size = sub.sizeThatFits(.unspecified)
-            if x > 0 && x + size.width > maxWidth {
+            let subSize = sub.sizeThatFits(ProposedViewSize(width: limit == .greatestFiniteMagnitude ? nil : limit, height: nil))
+            if x > 0 && x + subSize.width > limit {
+                maxRowWidth = max(maxRowWidth, x - spacing)
                 x = 0
                 y += rowHeight + lineSpacing
                 rowHeight = 0
             }
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
+            frames.append(CGRect(origin: CGPoint(x: x, y: y), size: subSize))
+            x += subSize.width + spacing
+            rowHeight = max(rowHeight, subSize.height)
         }
-        return CGSize(width: min(maxWidth, x), height: y + rowHeight)
+        if x > 0 {
+            maxRowWidth = max(maxRowWidth, x - spacing)
+        }
+        let finalWidth = (width.isFinite && width > 0) ? width : maxRowWidth
+        let finalHeight = subviews.isEmpty ? 0 : (y + rowHeight)
+        return LayoutResult(size: CGSize(width: finalWidth, height: finalHeight), frames: frames)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let proposedW = proposal.width ?? .infinity
+        return compute(width: proposedW, subviews: subviews).size
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        var x = bounds.minX
-        var y = bounds.minY
-        var rowHeight: CGFloat = 0
-
-        for sub in subviews {
-            let size = sub.sizeThatFits(.unspecified)
-            if x > bounds.minX && x + size.width > bounds.maxX {
-                x = bounds.minX
-                y += rowHeight + lineSpacing
-                rowHeight = 0
-            }
-            sub.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
+        let result = compute(width: bounds.width, subviews: subviews)
+        for (idx, sub) in subviews.enumerated() where idx < result.frames.count {
+            let f = result.frames[idx]
+            sub.place(
+                at: CGPoint(x: bounds.minX + f.minX, y: bounds.minY + f.minY),
+                proposal: ProposedViewSize(f.size)
+            )
         }
     }
 }
